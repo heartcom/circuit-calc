@@ -34,6 +34,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 완료 조건: npm test, npm run build 통과
 - 완료 후 PR을 만들고 PR 링크를 보고한다
 - main 브랜치에 직접 커밋·푸시 금지
+## 팀 작업 순서
+역할별 서브에이전트는 `.claude/agents/` 에 있다. 새 계산기나 큰 기능은 아래 순서로 진행한다.
+1. **researcher** — 공식, 단위, 입력 범위, 오류 조건, 검산 예시, 사용법 초안을 출처와 함께 정리한다.
+2. **developer** — `feat/기능명` 브랜치에서 researcher 사양대로 계산 로직·테스트·4개 국어 문구·화면을 구현하고 npm test, npm run build 를 통과시킨다.
+3. **qa** — 검산, 경계값, 번역 누락, 모바일(375px), 품질 기준을 점검해 결함을 보고한다. 결함이 있으면 developer 가 고치고 qa 가 다시 점검한다 (결함이 없을 때까지 반복).
+4. **seo** — 언어별 title·description, 제목 구조, 검색 키워드를 점검하고 문구를 다듬는다. 문구를 바꿨으면 qa 가 한 번 더 점검한다.
+5. **PR** — 모든 점검이 통과하면 PR 을 만들고 링크를 보고한다. 병합은 사람이 한다.
+
+작은 수정(문구 오타, 스타일 조정 등)은 developer → qa 만 거쳐도 된다. 각 단계 결과는 다음 단계 에이전트에게 그대로 넘겨준다.
 ## 금지
 - .env, 비밀키, 광고·결제 설정 수정 금지
 - AI로 긴 글을 대량 생성해 페이지 늘리기 금지
