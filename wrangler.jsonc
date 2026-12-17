@@ -1,5 +1,6 @@
 // Cloudflare Workers 정적 자산 배포 설정
-// 배포 전 `npm run build` 로 dist/ 를 만든 뒤 `npx wrangler deploy` 를 실행한다.
+// main 에 병합되면 Cloudflare Workers Builds 가 자동으로 빌드(npm run build)하고 배포한다.
+// 이 파일의 name 은 대시보드의 Worker 이름(circuit-calc)과 같아야 한다.
 {
   "name": "circuit-calc",
   "compatibility_date": "2026-12-01",
