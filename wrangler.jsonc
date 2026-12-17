@@ -1,0 +1,11 @@
+// Cloudflare Workers 정적 자산 배포 설정
+// 배포 전 `npm run build` 로 dist/ 를 만든 뒤 `npx wrangler deploy` 를 실행한다.
+{
+  "name": "circuit-calc",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // 없는 경로는 index.html 로 응답 (React 단일 페이지 앱)
+    "not_found_handling": "single-page-application"
+  }
+}
