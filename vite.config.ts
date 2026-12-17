@@ -4,9 +4,14 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  // 상대 경로로 빌드해 어떤 정적 호스팅 경로에서도 동작하게 함
-  base: './',
+  // https://mrson.space/elecal/ 아래에서 서비스한다 (worker/router.ts 참고)
+  base: '/elecal/',
+  build: {
+    // dist/ 를 Worker 정적 자산 루트로 쓰므로, 결과물은 dist/elecal/ 에 둬야 /elecal/… 경로가 된다
+    outDir: 'dist/elecal',
+    emptyOutDir: true,
+  },
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'worker/**/*.test.ts'],
   },
 });
